@@ -590,14 +590,18 @@ class Production(metaclass=PoolMeta):
         if not total_output:
             return lot
         vintages = []
-        do = []
+        mixed = any(m.from_location.tank for m in inputs)
+        origins = set(inputs[0].lot.denominations_of_origin)
         ecologicals = []
         for input in inputs:
             vintages += input.lot.crop
-            do += input.lot.denominations_of_origin
+            if mixed:
+                origins.intersection_update(input.lot.denominations_of_origin)
+            else:
+                origins.update(input.lot.denominations_of_origin)
             ecologicals += input.lot.ecologicals
 
-        lot.denominations_of_origin = list(set(do))
+        lot.denominations_of_origin = list(origins)
         lot.ecologicals = list(set(ecologicals))
         lot.crop = list(set(vintages))
         varieties = {}
