@@ -561,6 +561,9 @@ class Production(metaclass=PoolMeta):
         Quality.manager_validate(new_tests)
         return new_lot
 
+    def _input_lot_denominations(self, inputs):
+        return {origin for move in inputs for origin in move.lot.denominations_of_origin}
+
     def pass_feature(self, lot):
         Variety = Pool().get('agronomics.lot.variety')
         Uom = Pool().get('product.uom')
@@ -590,18 +593,12 @@ class Production(metaclass=PoolMeta):
         if not total_output:
             return lot
         vintages = []
-        mixed = any(m.from_location.tank for m in inputs)
-        origins = set(inputs[0].lot.denominations_of_origin)
         ecologicals = []
         for input in inputs:
             vintages += input.lot.crop
-            if mixed:
-                origins.intersection_update(input.lot.denominations_of_origin)
-            else:
-                origins.update(input.lot.denominations_of_origin)
             ecologicals += input.lot.ecologicals
 
-        lot.denominations_of_origin = list(origins)
+        lot.denominations_of_origin = list(self._input_lot_denominations(inputs))
         lot.ecologicals = list(set(ecologicals))
         lot.crop = list(set(vintages))
         varieties = {}

@@ -19,8 +19,6 @@
     </group>
     <label name="purchase_contract"/>
     <field name="purchase_contract"/>
-    <label name="purchase_denomination"/>
-    <field name="purchase_denomination"/>
     <label name="product"/>
     <field name="product"/>
     <label name="variety"/>

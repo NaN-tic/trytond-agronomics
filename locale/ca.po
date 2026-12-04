@@ -13,18 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 22.12.3\n"
 
-msgctxt "field:agronomics.weighing,purchase_denomination:"
-msgid "Purchase Denomination of Origin"
-msgstr "Denominació d'origen de compra"
-
-msgctxt "help:agronomics.weighing,purchase_denomination:"
-msgid "Denomination purchased for this net weight, independently of the possible denominations of the parcel."
-msgstr "Denominació de compra d'aquest pes net, independentment de les denominacions possibles de la parcel·la."
-
-msgctxt "model:ir.message,text:msg_choose_purchase_do"
-msgid "Select the denomination purchased for the net weight of weighing \"%(weighing)s\"."
-msgstr "Selecciona la denominació de compra del pes net de la pesada «%(weighing)s»."
-
 msgctxt "field:account.invoice.line,product_price_list_type:"
 msgid "Product Price List Type"
 msgstr "Tipus de tarifa"

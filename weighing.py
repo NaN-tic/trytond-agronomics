@@ -26,12 +26,9 @@ def merge_location_lots(company, product, location):
         if product_id == product.id and quantity and lot_id]
 
     first_lot, _quantity = sources[0]
-    origins = set(first_lot.denominations_of_origin)
     for existing_lot, _quantity in sources[1:]:
         if (set(c.id for c in existing_lot.crop)
                 != set(c.id for c in first_lot.crop)
-                or (not location.tank
-                    and set(existing_lot.denominations_of_origin) != origins)
                 or set(e.id for e in existing_lot.ecologicals)
                 != set(e.id for e in first_lot.ecologicals)
                 or set(v.variety.id for v in existing_lot.varieties)
@@ -39,13 +36,12 @@ def merge_location_lots(company, product, location):
             raise UserError(gettext(
                 'agronomics.msg_weighing_location_lot_mismatch',
                 location=location.rec_name))
-        origins.intersection_update(existing_lot.denominations_of_origin)
 
     LotVariety = pool.get('agronomics.lot.variety')
     lot = Lot(product=product)
     lot.number = product.lot_sequence.get()
     lot.crop = first_lot.crop
-    lot.denominations_of_origin = list(origins)
+    lot.denominations_of_origin = location._merged_lot_denominations(sources)
     lot.ecologicals = first_lot.ecologicals
     lot.varieties = [
         LotVariety(variety=v.variety, percent=v.percent)
@@ -181,12 +177,6 @@ class Weighing(Workflow, ModelSQL, ModelView):
             'readonly': Eval('state').in_(['done', 'cancelled']) | Bool(Eval('table')),
             'required': Eval('state') == 'in_analysis',
             })
-    purchase_denomination = fields.Many2One(
-        'agronomics.denomination_of_origin', "Purchase Denomination of Origin",
-        domain=[('id', 'in', Eval('denomination_origin', []))],
-        states={'readonly': Eval('state').in_(['in_analysis', 'done', 'cancelled'])},
-        help="Denomination purchased for this net weight, independently "
-        "of the possible denominations of the parcel.")
     beneficiaries_invoices_line = fields.One2Many('account.invoice.line',
         'origin', "Beneficiary Invoice Lines", readonly=True)
     plantations = fields.One2Many('agronomics.weighing-agronomics.plantation',
@@ -339,7 +329,7 @@ class Weighing(Workflow, ModelSQL, ModelView):
         return res
 
     @fields.depends('plantations', 'ecological', 'denomination_origin',
-        'purchase_denomination', methods=['get_parcel'])
+        methods=['get_parcel'])
     def on_change_plantations(self):
         pool = Pool()
         ContractLine = pool.get('agronomics.contract.line')
@@ -361,9 +351,6 @@ class Weighing(Workflow, ModelSQL, ModelView):
         if not self.ecological:
             self.ecological = parcel.ecological
         self.denomination_origin = [x.id for x in parcel.denomination_origin]
-        if self.purchase_denomination not in parcel.denomination_origin:
-            self.purchase_denomination = (parcel.denomination_origin[0]
-                if len(parcel.denomination_origin) == 1 else None)
         if parcel.producer:
             contract_lines = ContractLine.search([
                     ('parcel', '=', parcel),
@@ -384,6 +371,9 @@ class Weighing(Workflow, ModelSQL, ModelView):
     @fields.depends('weight', 'tara')
     def on_change_with_netweight(self, name=None):
         return (self.weight or 0) - (self.tara or 0)
+
+    def _lot_denominations(self):
+        return self.denomination_origin
 
     @classmethod
     @Workflow.transition('in_analysis')
@@ -423,18 +413,7 @@ class Weighing(Workflow, ModelSQL, ModelView):
                     product=lot.product.rec_name))
             lot.number = lot.product.lot_sequence.get()
             lot.crop = [weighing.crop]
-            origins = weighing.denomination_origin
-            destination = (weighing.weighing_center.to_location
-                if weighing.weighing_center else None)
-            if not weighing.purchase_denomination and len(origins) == 1:
-                weighing.purchase_denomination, = origins
-            elif (not weighing.purchase_denomination and len(origins) > 1
-                    and destination and destination.tank):
-                raise UserError(gettext('agronomics.msg_choose_purchase_do',
-                        weighing=weighing.rec_name))
-            lot.denominations_of_origin = (
-                [weighing.purchase_denomination] if weighing.purchase_denomination
-                else origins)
+            lot.denominations_of_origin = weighing._lot_denominations()
             if weighing.ecological:
                 lot.ecologicals = [weighing.ecological]
             if weighing.variety:
@@ -447,6 +426,7 @@ class Weighing(Workflow, ModelSQL, ModelView):
 
             if not weighing.weighing_center:
                 raise UserError()
+            destination = weighing.weighing_center.to_location
             if not destination:
                 raise UserError(
                     gettext('agronomics.msg_location_no_configured',
