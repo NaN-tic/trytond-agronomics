@@ -3,6 +3,7 @@ import unittest
 from decimal import Decimal
 
 from proteus import Model
+from trytond.exceptions import UserError
 from trytond.modules.account.tests.tools import create_chart, get_accounts
 from trytond.modules.company.tests.tools import create_company, get_company
 from trytond.tests.test_tryton import drop_db
@@ -112,6 +113,8 @@ class TestWeighingLotQuality(unittest.TestCase):
         denomination_origin = DenominationOrigin(name='Catalunya')
         denomination_origin.save()
         denomination_origin_id = denomination_origin.id
+        cava = DenominationOrigin(name='Cava')
+        cava.save()
         Ecological = Model.get('agronomics.ecological')
         ecological = Ecological(name='Ecological')
         ecological.save()
@@ -164,6 +167,9 @@ class TestWeighingLotQuality(unittest.TestCase):
 
         Location = Model.get('stock.location')
         storage, = Location.find([('code', '=', 'STO')])
+        storage.tank = True
+        storage.uom = kg
+        storage.save()
         weighing_sequence, = Sequence.find([('name', '=', 'Weighing')])
         WeighingCenter = Model.get('agronomics.weighing.center')
         weighing_center = WeighingCenter(
@@ -205,6 +211,7 @@ class TestWeighingLotQuality(unittest.TestCase):
             DenominationOrigin(denomination_origin_id))
         second_plantation = second_weighing.plantations.new()
         second_plantation.plantation = plantation
+        second_weighing.denomination_origin.append(DenominationOrigin(cava.id))
         second_weighing.save()
 
         Weighing.click([weighing, second_weighing], 'process')
@@ -212,6 +219,12 @@ class TestWeighingLotQuality(unittest.TestCase):
         second_weighing.reload()
         self.assertEqual(weighing.state, 'processing')
         self.assertEqual(second_weighing.state, 'processing')
+        with self.assertRaisesRegex(UserError, storage.name):
+            Weighing.click([weighing, second_weighing], 'distribute')
+        # Equal designations are still required even in a tank.
+        second_weighing.reload()
+        second_weighing.denomination_origin.remove(cava)
+        second_weighing.save()
         Weighing.click([weighing, second_weighing], 'distribute')
         weighing.reload()
         second_weighing.reload()
@@ -236,6 +249,12 @@ class TestWeighingLotQuality(unittest.TestCase):
                 ])
         self.assertEqual(len(lots_in_stock), 1)
         self.assertEqual(lots_in_stock[0].quantity, 150)
+        self.assertEqual(list(lots_in_stock[0].denominations_of_origin),
+            [denomination_origin])
+        self.assertEqual(list(weighing.lot_created.denominations_of_origin),
+            [denomination_origin])
+        self.assertEqual(list(second_weighing.lot_created.denominations_of_origin),
+            [denomination_origin])
         self.assertNotIn(lots_in_stock[0].id,
             [weighing.lot_created.id, second_weighing.lot_created.id])
 
