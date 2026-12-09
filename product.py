@@ -154,7 +154,19 @@ class Product(metaclass=PoolMeta):
                             (datetime.now() - config.variant_deactivation_time))
                     ])
                 if products:
-                    cls.write(products, {'active': False})
+                    values = {'active': False}
+                    # The web_shops domain does not allow shops on inactive
+                    # products, so remove them in the same write.
+                    if 'web_shops' in cls._fields:
+                        web_shop_ids = {
+                            shop.id
+                            for product in products
+                            for shop in product.web_shops
+                            }
+                        if web_shop_ids:
+                            values['web_shops'] = [
+                                ('remove', sorted(web_shop_ids))]
+                    cls.write(products, values)
                     histories = WineAgingHistory.search([
                         ('product', 'in', products),
                         ('date_end', '=', None),
