@@ -21,6 +21,18 @@ class Enclosure(ModelSQL, ModelView):
     zone_sigpac = fields.Numeric('Zone Sigpac')
     surface_sigpac = fields.Numeric('Surface Sigpac')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.plantation:
+            parts.append(self.plantation.rec_name)
+        if self.aggregate_sigpac is not None:
+            parts.append(str(self.aggregate_sigpac))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('plantation.rec_name', *clause[1:])]
+
 
 class Crop(ModelSQL, ModelView):
     "Crop"
@@ -342,6 +354,22 @@ class Beneficiaries(ModelSQL, ModelView):
             table.drop_column('percent')
 
         super(Beneficiaries, cls).__register__(module_name)
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.parcel:
+            parts.append(self.parcel.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('party.rec_name', *clause[1:]),
+            ('parcel.rec_name', *clause[1:]),
+            ]
 
 
 class CreateNewParcels(Wizard):
