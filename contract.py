@@ -23,6 +23,22 @@ class AgronomicsContractProductPriceListTypePriceList(ModelSQL, ModelView):
         'product.price_list.type', "Price List Type")
     price_list = fields.Many2One('product.price_list', "Price List")
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.contract:
+            parts.append(self.contract.rec_name)
+        if self.price_list_type:
+            parts.append(self.price_list_type.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('contract.rec_name', *clause[1:]),
+            ('price_list_type.rec_name', *clause[1:]),
+            ]
+
 
 class AgronomicsContract(Workflow, ModelSQL, ModelView):
     "Agronomics Contract"
@@ -201,3 +217,19 @@ class AgronomicsContractLine(ModelSQL, ModelView):
             else:
                 return self.agreed_quantity
         return None
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.contract:
+            parts.append(self.contract.rec_name)
+        if self.parcel:
+            parts.append(self.parcel.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('contract.rec_name', *clause[1:]),
+            ('parcel.rec_name', *clause[1:]),
+            ]

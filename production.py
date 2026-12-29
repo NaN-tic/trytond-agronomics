@@ -141,6 +141,18 @@ class ProductionTemplateLine(ModelSQL, ModelView):
             return
         return self.product.default_uom and self.product.default_uom.id
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
+
 
 class Production(metaclass=PoolMeta):
     __name__ = 'production'
@@ -891,6 +903,22 @@ class OutputDistribution(ModelSQL, ModelView):
         Move.do(moves)
         cls.save(distributions)
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.location:
+            parts.append(self.location.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('location.rec_name', *clause[1:]),
+            ]
+
 
 class ProductionEnologyProduct(ModelSQL, ModelView):
     'Production Enology Product'
@@ -915,6 +943,18 @@ class ProductionEnologyProduct(ModelSQL, ModelView):
         if not self.product:
             return
         return self.product.default_uom and self.product.default_uom.id
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.quantity is not None:
+            parts.append(str(self.quantity))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
 
 
 class BOM(metaclass=PoolMeta):
@@ -980,6 +1020,18 @@ class ProductionCostPriceDistribution(ModelSQL, ModelView):
             ('production', 'Production'),
             ('production.cost_price.distribution.template', 'Templates'),
             ]
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.percentatge is not None:
+            parts.append(str(self.percentatge))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('product.rec_name', *clause[1:])]
 
 
 class ProductionCostPriceDistributionTemplate(ModelSQL, ModelView):

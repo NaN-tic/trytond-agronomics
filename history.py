@@ -70,6 +70,22 @@ class ProductWineAgingHistory(ModelSQL, ModelView):
 
         return query
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.product:
+            parts.append(self.product.rec_name)
+        if self.material:
+            parts.append(self.material.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('product.rec_name', *clause[1:]),
+            ('material.rec_name', *clause[1:]),
+            ]
+
 
 class LotWineAgingHistory(ModelSQL, ModelView):
     "Lot Wine Aging History"
@@ -104,3 +120,19 @@ class LotWineAgingHistory(ModelSQL, ModelView):
             where=sql_where,
             group_by=[wine_aging_history.lot,
                 wine_aging_history.material])
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.lot:
+            parts.append(self.lot.rec_name)
+        if self.material:
+            parts.append(self.material.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('lot.rec_name', *clause[1:]),
+            ('material.rec_name', *clause[1:]),
+            ]

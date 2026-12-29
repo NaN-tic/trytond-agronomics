@@ -727,6 +727,22 @@ class WeighingPlantation(sequence_ordered(), ModelSQL, ModelView):
         if self.plantation:
             return self.plantation.remaining_quantity
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.weighing:
+            parts.append(self.weighing.rec_name)
+        if self.plantation:
+            parts.append(self.plantation.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('weighing.rec_name', *clause[1:]),
+            ('plantation.rec_name', *clause[1:]),
+            ]
+
 
 class WeighingParcel(ModelSQL, ModelView):
     "Weighing-Parcel"
@@ -737,3 +753,19 @@ class WeighingParcel(ModelSQL, ModelView):
     parcel = fields.Many2One('agronomics.parcel', 'Parcel')
     netweight = fields.Float('Net Weight')
     table = fields.Boolean('Table')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.weighing:
+            parts.append(self.weighing.rec_name)
+        if self.parcel:
+            parts.append(self.parcel.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('weighing.rec_name', *clause[1:]),
+            ('parcel.rec_name', *clause[1:]),
+            ]
