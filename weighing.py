@@ -29,8 +29,6 @@ def merge_location_lots(company, product, location):
     for existing_lot, _quantity in sources[1:]:
         if (set(c.id for c in existing_lot.crop)
                 != set(c.id for c in first_lot.crop)
-                or set(d.id for d in existing_lot.denominations_of_origin)
-                != set(d.id for d in first_lot.denominations_of_origin)
                 or set(e.id for e in existing_lot.ecologicals)
                 != set(e.id for e in first_lot.ecologicals)
                 or set(v.variety.id for v in existing_lot.varieties)
@@ -43,7 +41,7 @@ def merge_location_lots(company, product, location):
     lot = Lot(product=product)
     lot.number = product.lot_sequence.get()
     lot.crop = first_lot.crop
-    lot.denominations_of_origin = first_lot.denominations_of_origin
+    lot.denominations_of_origin = location._merged_lot_denominations(sources)
     lot.ecologicals = first_lot.ecologicals
     lot.varieties = [
         LotVariety(variety=v.variety, percent=v.percent)
@@ -374,6 +372,9 @@ class Weighing(Workflow, ModelSQL, ModelView):
     def on_change_with_netweight(self, name=None):
         return (self.weight or 0) - (self.tara or 0)
 
+    def _lot_denominations(self):
+        return self.denomination_origin
+
     @classmethod
     @Workflow.transition('in_analysis')
     def analysis(cls, weighings):
@@ -412,7 +413,7 @@ class Weighing(Workflow, ModelSQL, ModelView):
                     product=lot.product.rec_name))
             lot.number = lot.product.lot_sequence.get()
             lot.crop = [weighing.crop]
-            lot.denominations_of_origin = weighing.denomination_origin
+            lot.denominations_of_origin = weighing._lot_denominations()
             if weighing.ecological:
                 lot.ecologicals = [weighing.ecological]
             if weighing.variety:
@@ -425,11 +426,11 @@ class Weighing(Workflow, ModelSQL, ModelView):
 
             if not weighing.weighing_center:
                 raise UserError()
-            if not weighing.weighing_center.to_location:
+            destination = weighing.weighing_center.to_location
+            if not destination:
                 raise UserError(
                     gettext('agronomics.msg_location_no_configured',
                     center=weighing.weighing_center.name))
-            destination = weighing.weighing_center.to_location
 
             move = Move(**default_move_values)
             move.from_location = supplier_location
