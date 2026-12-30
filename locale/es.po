@@ -1706,11 +1706,6 @@ msgctxt "field:production.template,uom:"
 msgid "Uom"
 msgstr "UdM"
 
-msgctxt ""
-"field:production.template.inputs-product.template,production_template:"
-msgid "Production Template"
-msgstr "Plantilla producción"
-
 msgctxt "field:production.template.inputs-product.template,template:"
 msgid "Template"
 msgstr "Plantilla"
@@ -1734,11 +1729,6 @@ msgstr "Dígitos unidad"
 msgctxt "field:production.template.line,uom:"
 msgid "Uom"
 msgstr "UdM"
-
-msgctxt ""
-"field:production.template.outputs-product.template,production_template:"
-msgid "Production Template"
-msgstr "Plantilla producción"
 
 msgctxt "field:production.template.outputs-product.template,template:"
 msgid "Product"
@@ -2990,3 +2980,290 @@ msgstr "Agronomics"
 msgctxt "view:production.bom:"
 msgid "Cost Distribution"
 msgstr "Distribución de costes"
+
+msgctxt "field:agronomics.lot-agronomics.crop,crop:"
+msgid "Crop"
+msgstr "Cosecha"
+
+msgctxt "field:agronomics.lot-agronomics.crop,lot:"
+msgid "Lot"
+msgstr "Lote"
+
+msgctxt "field:agronomics.lot-agronomics.denomination_of_origin,do:"
+msgid "DO"
+msgstr "DO"
+
+msgctxt "field:agronomics.lot-agronomics.denomination_of_origin,lot:"
+msgid "Lot"
+msgstr "Lote"
+
+msgctxt "field:agronomics.lot-agronomics.ecological,ecological:"
+msgid "Ecological"
+msgstr "Ecológico"
+
+msgctxt "field:agronomics.lot-agronomics.ecological,lot:"
+msgid "Lot"
+msgstr "Lote"
+
+msgctxt "field:agronomics.weighing,beneficiaries_invoices_line:"
+msgid "Beneficiary Invoice Lines"
+msgstr "Líneas de factura del beneficiario"
+
+msgctxt "field:production,agronomics_bom:"
+msgid "Agronomics BOM"
+msgstr "Lista de materiales agrícolas"
+
+msgctxt "field:production,pass_feature_enabled:"
+msgid "Pass on Feature"
+msgstr "Transferir propiedades"
+
+msgctxt "field:production,transfer_wine_aging:"
+msgid "Transfer Wine Aging"
+msgstr "Transferir crianza del vino"
+
+msgctxt "field:production.bom.input,pass_feature:"
+msgid "Pass on Feature"
+msgstr "Transferir propiedades"
+
+msgctxt "field:production.bom.input,required:"
+msgid "Required"
+msgstr "Obligatorio"
+
+msgctxt "field:production.cost_price.distribution.template,bom:"
+msgid "BOM"
+msgstr "LDM"
+
+msgctxt "field:production.output.distribution,product:"
+msgid "Product"
+msgstr "Producto"
+
+msgctxt ""
+"field:production.template.inputs-product.template,production_template:"
+msgid "Production Template"
+msgstr "Plantilla de producción"
+
+msgctxt ""
+"field:production.template.outputs-product.template,production_template:"
+msgid "Production Template"
+msgstr "Plantilla de producción"
+
+msgctxt "field:stock.lot-quality.sample,lot:"
+msgid "Lot"
+msgstr "Lote"
+
+msgctxt "field:stock.lot-quality.sample,sample:"
+msgid "Sample"
+msgstr "Muestra"
+
+msgctxt "help:production.bom.input,pass_feature:"
+msgid "Include this input in the agronomic features of the output lot."
+msgstr ""
+"Incluya esta entrada en las características agronómicas del lote de salida."
+
+msgctxt "help:production.bom.input,required:"
+msgid ""
+"The cellar operation cannot be confirmed until this input material has been "
+"selected."
+msgstr ""
+"La operación de la bodega no puede confirmarse hasta que se haya "
+"seleccionado este material de entrada."
+
+msgctxt "model:agronomics.beneficiary,string:"
+msgid "Agronomics Beneficiary"
+msgstr "Beneficiarios"
+
+msgctxt "model:agronomics.certification,string:"
+msgid "Agronomics Certification"
+msgstr "Certificación"
+
+msgctxt "model:agronomics.container,string:"
+msgid "Agronomics Container"
+msgstr "Envase"
+
+msgctxt "model:agronomics.contract,string:"
+msgid "Agronomics Contract"
+msgstr "Contrato"
+
+msgctxt ""
+"model:agronomics.contract-product.price_list.type-product.price_list,string:"
+msgid "Agronomics Contract - Product Price List Type - Product Price List"
+msgstr "Contrato agrícola - Tipo de tarifa - Tarifa de producto"
+
+msgctxt "model:agronomics.contract.line,string:"
+msgid "Agronomics Contract Line"
+msgstr "Línea de contrato"
+
+msgctxt "model:agronomics.create_new_parcels.start,string:"
+msgid "Agronomics Create New Parcels Start"
+msgstr "Crear nuevas parcelas - Inicio"
+
+msgctxt "model:agronomics.crop,string:"
+msgid "Agronomics Crop"
+msgstr "Cosecha"
+
+msgctxt "model:agronomics.denomination_of_origin,string:"
+msgid "Agronomics Denomination Of Origin"
+msgstr "Denominación de origen"
+
+msgctxt "model:agronomics.ecological,string:"
+msgid "Agronomics Ecological"
+msgstr "Ecológico"
+
+msgctxt "model:agronomics.enclosure,string:"
+msgid "Agronomics Enclosure"
+msgstr "Recinto"
+
+msgctxt "model:agronomics.irrigation,string:"
+msgid "Agronomics Irrigation"
+msgstr "Irrigación"
+
+msgctxt "model:agronomics.lot-agronomics.crop,string:"
+msgid "Agronomics Lot - Agronomics Crop"
+msgstr "Lote agrícola - Cultivo"
+
+msgctxt "model:agronomics.lot-agronomics.denomination_of_origin,string:"
+msgid "Agronomics Lot - Agronomics Denomination Of Origin"
+msgstr "Lote agrícola - Denominación de origen"
+
+msgctxt "model:agronomics.lot-agronomics.ecological,string:"
+msgid "Agronomics Lot - Agronomics Ecological"
+msgstr "Lote agrícola - Producción ecológica"
+
+msgctxt "model:agronomics.lot.variety,string:"
+msgid "Agronomics Lot Variety"
+msgstr "Variedad del lote"
+
+msgctxt "model:agronomics.max.production.allowed,string:"
+msgid "Agronomics Max Production Allowed"
+msgstr "Producción máxima permitida"
+
+msgctxt "model:agronomics.parcel,string:"
+msgid "Agronomics Parcel"
+msgstr "Parcela"
+
+msgctxt "model:agronomics.parcel-agronomics.do,string:"
+msgid "Agronomics Parcel - Agronomics Do"
+msgstr "Parcela - Denominación de origen"
+
+msgctxt "model:agronomics.plantation,string:"
+msgid "Agronomics Plantation"
+msgstr "Plantación"
+
+msgctxt "model:agronomics.weighing,string:"
+msgid "Agronomics Weighing"
+msgstr "Pesada"
+
+msgctxt "model:agronomics.weighing-agronomics.do,string:"
+msgid "Agronomics Weighing - Agronomics Do"
+msgstr "Pesada - Denominación de origen"
+
+msgctxt "model:agronomics.weighing-agronomics.parcel,string:"
+msgid "Agronomics Weighing - Agronomics Parcel"
+msgstr "Pesada - Parcela"
+
+msgctxt "model:agronomics.weighing-agronomics.plantation,string:"
+msgid "Agronomics Weighing - Agronomics Plantation"
+msgstr "Pesada - Plantación"
+
+msgctxt "model:agronomics.weighing.center,string:"
+msgid "Agronomics Weighing Center"
+msgstr "Centro de pesada"
+
+msgctxt "model:ir.message,text:msg_weighing_location_lot_mismatch"
+msgid ""
+"The stock at location \"%(location)s\" does not share the same crop, "
+"denomination of origin, ecological or variety and cannot be merged into a "
+"single lot."
+msgstr ""
+"No se pueden agrupar las existencias de la ubicación \"%(location)s\" en un "
+"único lote porque no coinciden la cosecha, la denominación de origen, la "
+"condición ecológica o la variedad."
+
+msgctxt "model:product.price_list.type,string:"
+msgid "Product Price List Type"
+msgstr "Tipo de tarifa"
+
+msgctxt "model:product.product-agronomics.crop,string:"
+msgid "Product - Agronomics Crop"
+msgstr "Producto - Cosecha"
+
+msgctxt "model:product.product-agronomics.denomination_of_origin,string:"
+msgid "Product - Agronomics Denomination Of Origin"
+msgstr "Producto - DO"
+
+msgctxt "model:product.product-agronomics.ecological,string:"
+msgid "Product - Agronomics Ecological"
+msgstr "Producto - Ecológico"
+
+msgctxt "model:product.product-quality.sample,string:"
+msgid "Product - Quality Sample"
+msgstr "Producto - Muestra de calidad"
+
+msgctxt "model:product.variety,string:"
+msgid "Product Variety"
+msgstr "Variedad de producto"
+
+msgctxt "model:product.wine.wine_aging.history,string:"
+msgid "Product Wine Aging History"
+msgstr "Historial de crianza del vino por producto"
+
+msgctxt "model:production.cost_price.distribution,string:"
+msgid "Production Cost Price Distribution"
+msgstr "Distribución del precio de coste de producción"
+
+msgctxt "model:production.cost_price.distribution.template,string:"
+msgid "Production Cost Price Distribution Template"
+msgstr "Plantilla de distribución del precio de coste de producción"
+
+msgctxt "model:production.cost_price.distribution.template.ask,string:"
+msgid "Production Cost Price Distribution Template Ask"
+msgstr ""
+"Selección de la plantilla de distribución del precio de coste de producción"
+
+msgctxt "model:production.enology.product,string:"
+msgid "Production Enology Product"
+msgstr "Productos Vinícolas"
+
+msgctxt "model:production.output.distribution,string:"
+msgid "Production Output Distribution"
+msgstr "Distribución salidas"
+
+msgctxt "model:production.template,string:"
+msgid "Production Template"
+msgstr "Plantilla de producción"
+
+msgctxt "model:production.template.inputs-product.template,string:"
+msgid "Production Template Inputs - Product Template"
+msgstr "Plantilla producción"
+
+msgctxt "model:production.template.line,string:"
+msgid "Production Template Line"
+msgstr "Línea de plantilla de producción"
+
+msgctxt "model:production.template.outputs-product.template,string:"
+msgid "Production Template Outputs - Product Template"
+msgstr "Plantilla producción"
+
+msgctxt "model:quality.configuration.company,string:"
+msgid "Quality Configuration Company"
+msgstr "Configuración de calidad por empresa"
+
+msgctxt "model:quality.sample,string:"
+msgid "Quality Sample"
+msgstr "Muestra de calidad"
+
+msgctxt "model:stock.location.material,string:"
+msgid "Stock Location Material"
+msgstr "Ubicación del material"
+
+msgctxt "model:stock.lot-quality.sample,string:"
+msgid "Stock Lot - Quality Sample"
+msgstr "Lote de existencias - Muestra de calidad"
+
+msgctxt "model:stock.lot.wine_aging.history,string:"
+msgid "Stock Lot Wine Aging History"
+msgstr "Historial de crianza del lote"
+
+msgctxt "model:wine.wine_aging.history,string:"
+msgid "Wine Aging History"
+msgstr "Historial de crianza del vino"
